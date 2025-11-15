@@ -17,68 +17,33 @@
 <div class="container" id="main-content">
     <div class="row">       
         <div class="col-sm-12">
-            <h4 class="alert alert-primary">Tiêu đề</h4>
+            <h4 class="alert alert-primary">Sản Phẩm Khuyến Mãi</h4>
             <div class="row">   
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card mb-2">
-                        <div class="card-header">
-                            Product name
-                        </div>
-                        <div class="card-body">
-                            <img class="card-img" src="assets/images/products/shoes.jpg" alt="Card image cap">                         
-                        </div>
-                        <div class="card-footer">
-                            <div class="row">
-                                <div class="col">
-                                    <p class="btn btn-danger btn-block">1,990,000 đ</p>
-                                </div>
-                                <div class="col">
-                                    <a href="#" class="btn btn-success btn-block">Add to cart</a>
+                <c:forEach var= "sp" items="${dssanpham}">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card mb-2">
+                            <div class="card-header">
+                                ${sp.tensp}
+                            </div>
+                            <div class="card-body">
+                                <img class="card-img" src="assets/images/products/${sp.hinh}" alt="Card image cap">                         
+                            </div>
+                            <div class="card-footer">
+                                <div class="row">
+                                    <div class="col">
+                                        <p class="btn btn-danger btn-block">
+                                            <fmt:formatNumber 
+                                                pattern="#,##0 'đồng'"
+                                                value="${sp.dongia != null ? sp.dongia : 0}" /></p>
+                                    </div>
+                                    <div class="col">
+                                        <a href="#" class="btn btn-success btn-block">Add to cart</a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>              
-                </div>
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card mb-2">
-                        <div class="card-header">
-                            Product name
-                        </div>
-                        <div class="card-body">
-                            <img class="card-img" src="assets/images/products/shoes.jpg" alt="Card image cap">                         
-                        </div>
-                        <div class="card-footer">
-                            <div class="row">
-                                <div class="col">
-                                    <p class="btn btn-danger btn-block">1,990,000 đ</p>
-                                </div>
-                                <div class="col">
-                                    <a href="#" class="btn btn-success btn-block">Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>              
-                </div>
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card mb-2">
-                        <div class="card-header">
-                            Product name
-                        </div>
-                        <div class="card-body">
-                            <img class="card-img" src="assets/images/products/shoes.jpg" alt="Card image cap">                          
-                        </div>
-                        <div class="card-footer">
-                            <div class="row">
-                                <div class="col">
-                                    <p class="btn btn-danger btn-block">1,990,000 đ</p>
-                                </div>
-                                <div class="col">
-                                    <a href="#" class="btn btn-success btn-block">Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>                      
-                </div>             
+                        </div>              
+                    </div>  
+                </c:forEach>
             </div>                       
         </div>
 
